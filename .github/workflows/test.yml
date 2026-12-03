@@ -7,10 +7,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
-      - uses: cashapp/activate-hermit@v1
+      - uses: actions/checkout@v3.7.0
+      - uses: cashapp/activate-hermit@v1.1.5
 
-      - uses: ./
+      - uses: $/
         id: make-version
         with:
           package: make
@@ -20,7 +20,7 @@ jobs:
           echo "Actual version: ${{ steps.make-version.outputs.version }}"
           exit 1
 
-      - uses: ./
+      - uses: $/
         id: hermit-version
         with:
           package: hermit
@@ -31,7 +31,7 @@ jobs:
           echo "Actual outcome: ${{ steps.hermit-version.outcome }}"
           exit 1
 
-      - uses: ./
+      - uses: $/
         id: bash-version
         with:
           package: bash
